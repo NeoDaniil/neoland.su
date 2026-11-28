@@ -1,3 +1,7 @@
 # Редирект с поддомена ds.neoland.su на Discord-сервер
 https://ds.neoland.su/*  https://discord.gg/neoland  302!
 http://ds.neoland.su/*   https://discord.gg/neoland  302!
+
+# Редирект с поддомена zapret.neoland.su на Яндекс Диск
+https://zapret.neoland.su/*  https://disk.yandex.ru/d/nFyKHpsL2s7YGw  302!
+http://zapret.neoland.su/*   https://disk.yandex.ru/d/nFyKHpsL2s7YGw  302!
