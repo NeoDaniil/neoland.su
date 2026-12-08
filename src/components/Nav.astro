@@ -37,7 +37,13 @@ const isActive = (href: string) =>
     </nav>
 
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm nav__cta" href={site.discordUrl} target="_blank" rel="noopener">
+      <a
+        class="btn btn--primary btn--sm nav__cta"
+        href={site.discordUrl}
+        target="_blank"
+        rel="noopener"
+        aria-label="Discord — открыть сервер NeoLand"
+      >
         <Icon name="discord" size={16} />
         <span>Discord</span>
       </a>
