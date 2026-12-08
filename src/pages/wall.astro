@@ -1,0 +1,113 @@
+﻿---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import WallCard from '../components/WallCard.astro';
+import Timeline from '../components/Timeline.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import wallData from '../data/wall.json';
+import historyData from '../data/history.json';
+
+const entries = wallData.entries;
+const events = historyData.events;
+---
+
+<Base title="Стена памяти" description="Люди и события, которые сформировали NeoLand: вклад участников и история сообщества.">
+  <PageHero
+    eyebrow="Стена памяти"
+    title="Люди и события"
+    text="Сообщество держится не на серверах, а на тех, кто вкладывает в него время. Здесь мы это фиксируем — чтобы не забывалось."
+  />
+
+  <section class="section section--tight" aria-labelledby="contrib-title">
+    <div class="wrap">
+      <h2 class="h2" id="contrib-title">Вклад участников</h2>
+      <div class="wall-grid">
+        {entries.map((entry) => <WallCard entry={entry} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="history-title">
+    <div class="wrap">
+      <div class="history">
+        <div class="history__text">
+          <span class="eyebrow">История</span>
+          <h2 class="h2" id="history-title">Как всё начиналось</h2>
+          <p class="lead">Короткая хроника: от одного голосового канала до сообщества на 300 человек и собственного домена.</p>
+        </div>
+        <Timeline events={events} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="note reveal">
+        <Icon name="sparkles" size={20} />
+        <p>
+          Кого-то забыли или есть чем гордиться? Напиши в Discord — добавим на стену.
+          <a href={site.discordUrl} target="_blank" rel="noopener">Открыть Discord →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wall-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .history {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 6vw, 72px);
+    align-items: start;
+  }
+
+  .history__text {
+    position: sticky;
+    top: calc(var(--nav-h) + 32px);
+  }
+
+  .history__text p {
+    margin-top: 16px;
+  }
+
+  .note {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    border: 1px dashed var(--line-strong);
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .note svg {
+    color: var(--cyan);
+    flex: none;
+  }
+
+  .note a {
+    color: var(--cyan);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    .wall-grid,
+    .history {
+      grid-template-columns: 1fr;
+    }
+
+    .history__text {
+      position: static;
+    }
+  }
+</style>

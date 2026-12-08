@@ -1,0 +1,130 @@
+﻿---
+import '../styles/fonts.css';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  image = '/og-image.png',
+  noIndex = false,
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL('https://neoland.su');
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+const ogImage = new URL(image, siteUrl).toString();
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
+
+const theme = site.theme ?? {};
+const themeVars = [
+  theme.accent && `--cyan: ${theme.accent};`,
+  theme.accent2 && `--violet: ${theme.accent2};`,
+  theme.background && `--bg: ${theme.background};`,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content={theme.background ?? '#05070d'} />
+
+    {themeVars && <style is:inline set:html={`html:root { ${themeVars} }`}></style>}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Если модуль с анимациями не запустится — через 2.5с покажем контент без анимации
+      setTimeout(function () {
+        if (!window.__revealReady) document.documentElement.classList.add('reveal-off');
+      }, 2500);
+    </script>
+  </head>
+
+  <body data-discord-widget={site.discordWidgetId}>
+    <a class="skip-link" href="#main">К основному содержанию</a>
+    <div class="bg-fx" aria-hidden="true"></div>
+
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      window.__revealReady = true;
+
+      // Появление блоков при скролле
+      const items = Array.from(document.querySelectorAll('.reveal'));
+
+      if (!('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-in');
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+
+        items.forEach((el) => {
+          const siblings = Array.from(el.parentElement?.children ?? []).filter((c) =>
+            c.classList.contains('reveal')
+          );
+          const index = Math.max(0, siblings.indexOf(el));
+          el.style.setProperty('--delay', `${Math.min(index, 6) * 70}ms`);
+          observer.observe(el);
+        });
+      }
+
+      // Живой счётчик онлайна из Discord (если указан ID сервера в site.json)
+      const widgetId = document.body.dataset.discordWidget;
+      if (widgetId) {
+        fetch(`https://discord.com/api/guilds/${widgetId}/widget.json`)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (!data || typeof data.presence_count !== 'number') return;
+            document.querySelectorAll('[data-online]').forEach((el) => {
+              el.textContent = String(data.presence_count);
+            });
+          })
+          .catch(() => {});
+      }
+    </script>
+  </body>
+</html>

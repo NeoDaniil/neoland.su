@@ -1,0 +1,23 @@
+{
+  "name": "NeoLand",
+  "tagline": "Свои люди. Свои миры.",
+  "description": "Discord-сообщество NeoLand: свои сервера по Project Zomboid, Barotrauma и Valheim, голосовые по вечерам и люди, с которыми не скучно.",
+  "discordUrl": "https://discord.gg/neoland",
+  "telegramUrl": "",
+  "youtubeUrl": "",
+  "foundedYear": "2024",
+  "members": 300,
+  "online": 52,
+  "discordWidgetId": "",
+  "theme": {
+    "accent": "#22e0ff",
+    "accent2": "#8b5cf6",
+    "background": "#05070d"
+  },
+  "hero": {
+    "eyebrow": "Discord-сообщество с 2024 года",
+    "line1": "Свои люди.",
+    "line2": "Свои миры.",
+    "text": "NeoLand — это голосовые по вечерам, свои сервера и люди, к которым хочется вернуться завтра. Без токсичности, обязаловки и «а зачем ты сюда пришёл»."
+  }
+}

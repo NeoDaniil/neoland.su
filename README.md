@@ -1,55 +1,116 @@
 # NeoLand — сайт сообщества
 
-Статический многостраничный сайт Discord-сообщества **NeoLand** (HTML + CSS + Vanilla JS, без сборки и зависимостей).
+Статический сайт Discord-сообщества NeoLand: `https://neoland.su`.
 
-## Структура проекта (после реконструкции)
+Сделан так, чтобы контент менялся **без кода** — через админку `https://neoland.su/admin/`.
 
-```
-.
-├── index.html          # Главная: hero, о сообществе, ресурсы, разделы сайта
-├── team.html           # Команда (основатели)
-├── wall.html           # Стена памяти и достижений + таймлайн истории
-├── servers.html        # Игровые сервера (Project Zomboid, Barotrauma, Valheim)
-├── css/
-│   ├── base.css        # CSS-переменные, сброс стили, контейнер
-│   ├── layout.css      # Навигация, hero, секции, футер
-│   ├── components.css  # Кнопки и карточки (about, resources, team, wall, servers, timeline)
-│   └── responsive.css  # Медиазапросы (адаптив ≤768px)
-├── js/
-│   ├── config.js       # Селекторы анимируемых карточек
-│   ├── scroll-reveal.js# Плавное появление элементов при скролле (IntersectionObserver)
-│   └── main.js         # Точка входа (ES-модуль)
-├── style.css           # Shim обратной совместимости (@import всех модулей css/)
-├── script.js           # Shim обратной совместимости (автономная копия js/)
-└── LICENSE
-```
+## Стек
 
-## Что изменилось в ходе реконструкции
+| Часть | Что используется |
+|---|---|
+| Генератор | [Astro](https://astro.build) (статическая сборка, ноль JS по умолчанию) |
+| Контент | JSON-файлы в `src/data/` |
+| Админка | [Sveltia CMS](https://sveltiacms.app) → `/admin/` |
+| Хостинг | Netlify (сборка из GitHub) |
+| Шрифты | Manrope + Unbounded, локально в `public/fonts/` |
 
-1. **Разделение стилей.** Монолитный `style.css` (~16 КБ) разбит на 4 логических модуля в `css/`; страницы подключают их напрямую. Старый `style.css` сохранён как shim через `@import`, чтобы внешние ссылки не сломались.
-2. **Модульный JavaScript.** `script.js` переписан на ES-модули (`js/main.js` + `js/scroll-reveal.js` + `js/config.js`), подключается через `<script type="module">`. Добавлен `observer.unobserve()` — наблюдатель больше не отслеживает уже проявленные элементы.
-3. **Семантика HTML.** Контент каждой страницы обёрнут в `<main>`; декоративные эмодзи-иконки помечены `aria-hidden="true"`; добавлены `preconnect`/`preload` для Google Fonts.
-4. **Удалены инлайн-стили.** Градиенты аватаров и обложек серверов вынесены в CSS-модификаторы (`.av-neon`, `.av-pink`, `.bg-zomboid`, `.bg-baro`, `.bg-valheim`).
-5. **Исправления контента и багов.**
-   - В навигации `wall.html` и hero главной страницы отсутствовала молния «⚡» в пустых `<span class="bolt">` / `<span class="bolt-big">` — восстановлена.
-   - Пустые иконки карточек на главной (`card-icon`, `nav-card-icon`) заполнены эмодзи (🚀, 🖥️).
-   - Устранена опечатка «Подводная подводная лодка» и неточность «десятый мир» → «десять миров» (Valheim) на странице серверов.
-   - Дублирующийся класс `section page-header` заменён на `page-header` (отступы задаёт сам класс).
-   - Внешним ссылкам с `target="_blank"` добавлен `rel="noopener"`.
-
-## Локальный запуск
-
-Проект — чистая статика, достаточно любого локального сервера (важно для ES-модулей):
+## Быстрый старт
 
 ```bash
-python3 -m http.server 8000
-# затем открыть http://localhost:8000
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # сборка в dist/
+npm run preview  # проверить собранную версию
 ```
 
-Либо просто открыть `index.html` в браузере (для `type="module"` предпочтителен HTTP-сервер).
+Нужен Node.js 22+.
 
-## Ссылки
+## Структура
 
-- Discord: https://discord.gg/neoland
-- Сайт: https://neoland.su
-- Сайт основателя: https://neodan.ru
+```
+src/
+├── data/                 # ← весь контент сайта
+│   ├── site.json         # название, ссылки, цифры, цвета, первый экран
+│   ├── team.json         # команда
+│   ├── games.json        # игровые сервера
+│   ├── wall.json         # стена памяти
+│   └── history.json      # хронология
+├── components/           # Nav, Footer, карточки, иконки
+├── layouts/Base.astro    # <head>, мета-теги, подвал, скрипты
+├── pages/                # index, servers, team, wall, 404, sitemap
+├── styles/               # токены, шрифты, базовые стили
+└── icons.ts              # сгенерированный набор SVG-иконок
+
+public/
+├── admin/                # Sveltia CMS (config.yml)
+├── fonts/                # локальные woff2
+├── images/uploads/       # загрузки из админки
+├── favicon.svg
+├── og-image.png          # превью для Discord/Telegram
+└── _redirects            # старые адреса → новые
+```
+
+## Как менять контент
+
+Два способа:
+
+1. **Админка** `https://neoland.su/admin/` — формы, загрузка фото, кнопка Publish.
+2. **Вручную** — править JSON в `src/data/`. Схема полей совпадает с `public/admin/config.yml`.
+
+После сохранения Sveltia делает коммит в `main`, Netlify пересобирает сайт за 1–2 минуты.
+
+## Авторизация админки
+
+Используется GitHub OAuth через Netlify:
+
+1. GitHub → Settings → Developer settings → OAuth Apps → New OAuth App
+   - Homepage URL: `https://neoland.su`
+   - Authorization callback URL: `https://api.netlify.com/auth/done`
+2. Скопировать Client ID и Client Secret.
+3. Netlify → Project configuration → Security → OAuth → Install provider → GitHub.
+4. Открыть `/admin/` → «Sign in with GitHub».
+
+Альтернатива без OAuth: на экране входа Sveltia есть «Sign in with Token» (personal access token с правами Contents: Read and write).
+
+## Деплой
+
+Netlify читает `netlify.toml`:
+
+```toml
+[build]
+  command = "npm run build"
+  publish = "dist"
+```
+
+Важно: в настройках сайта Netlify (Build & deploy) не должно быть старых значений
+(`publish = /`, пустая команда) — `netlify.toml` должен победить.
+
+## Discord-онлайн
+
+В `site.json` поле `discordWidgetId`:
+
+1. Discord → Настройки сервера → Виджет → включить, скопировать Server ID.
+2. Вставить ID в админке (Настройки сайта → ID Discord-сервера).
+3. Сайт будет показывать живой онлайн через `discord.com/api/guilds/{id}/widget.json`.
+
+Если поле пустое — показываются цифры из полей «Участников» и «Онлайн».
+
+## Как добавить страницу
+
+1. Создать `src/pages/название.astro` по образцу существующих.
+2. Добавить ссылку в `src/components/Nav.astro` и `src/components/Footer.astro`.
+3. Для контента — новый JSON в `src/data/` + коллекция в `public/admin/config.yml`.
+
+## Иконки
+
+Набор иконок генерируется скриптом:
+
+```bash
+node scripts/fetch-icons.mjs
+```
+
+Добавить новую иконку — дописать имя в массив в скрипте и перезапустить.
+
+## Лицензия
+
+См. `LICENSE`.

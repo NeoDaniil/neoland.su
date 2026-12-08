@@ -1,0 +1,51 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+}
+
+const { eyebrow, title, text } = Astro.props;
+---
+
+<header class="page-hero">
+  <div class="wrap page-hero__inner">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1 class="h1 page-hero__title">{title}</h1>
+    {text && <p class="lead page-hero__text">{text}</p>}
+  </div>
+</header>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: calc(var(--nav-h) + clamp(48px, 7vw, 84px)) 0 clamp(28px, 4vw, 40px);
+    overflow: hidden;
+  }
+
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: 50%;
+    width: min(900px, 110vw);
+    height: 480px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(139, 92, 246, 0.18), transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .page-hero__inner {
+    position: relative;
+    max-width: 860px;
+  }
+
+  .page-hero__title {
+    margin-top: 18px;
+  }
+
+  .page-hero__text {
+    margin-top: 18px;
+  }
+</style>

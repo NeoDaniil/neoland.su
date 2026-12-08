@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+---
+
+<Base title="Страница не найдена" noIndex>
+  <section class="notfound">
+    <div class="wrap notfound__inner">
+      <span class="notfound__code" aria-hidden="true">404</span>
+      <h1 class="h1">Эта страница ушла в Зен</h1>
+      <p class="lead">
+        Такого адреса нет — возможно, ссылка устарела или в ней опечатка. Но у нас есть места поинтереснее.
+      </p>
+      <div class="notfound__actions">
+        <a class="btn btn--primary" href="/">
+          На главную
+          <Icon name="arrow-right" size={17} />
+        </a>
+        <a class="btn btn--ghost" href={site.discordUrl} target="_blank" rel="noopener">
+          <Icon name="discord" size={17} />
+          Discord
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .notfound {
+    display: grid;
+    place-items: center;
+    min-height: calc(100svh - var(--nav-h));
+    padding: calc(var(--nav-h) + 40px) 0 80px;
+    text-align: center;
+  }
+
+  .notfound__inner {
+    max-width: 640px;
+  }
+
+  .notfound__code {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 22vw, 13rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(34, 224, 255, 0.35);
+    text-shadow: 0 0 80px rgba(34, 224, 255, 0.25);
+    margin-bottom: 16px;
+  }
+
+  .notfound__inner p {
+    margin: 18px auto 0;
+  }
+
+  .notfound__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+</style>

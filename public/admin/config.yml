@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: NeoDaniil/neoland.su
+  branch: main
+
+site_url: https://neoland.su
+display_url: neoland.su
+logo_url: https://neoland.su/favicon.svg
+
+media_folder: /public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  # ---------------------------------------------------------------- настройки
+  - name: settings
+    label: Настройки сайта
+    files:
+      - name: site
+        label: Общие настройки
+        file: src/data/site.json
+        fields:
+          - { name: name, label: Название сообщества, widget: string }
+          - { name: tagline, label: Короткий девиз, widget: string, hint: "Показывается в подвале и превью ссылки" }
+          - { name: description, label: Описание для поисковиков, widget: text }
+          - { name: discordUrl, label: Ссылка-приглашение в Discord, widget: string, hint: "Например https://discord.gg/xxxxxxx" }
+          - { name: telegramUrl, label: Telegram (если есть), widget: string, required: false }
+          - { name: youtubeUrl, label: YouTube (если есть), widget: string, required: false }
+          - { name: foundedYear, label: Год основания, widget: string }
+          - { name: members, label: Участников, widget: number, value_type: int }
+          - { name: online, label: Онлайн (вручную), widget: number, value_type: int, hint: "Если заполнить ID сервера ниже — цифра будет обновляться сама" }
+          - { name: discordWidgetId, label: ID Discord-сервера для живого онлайна, widget: string, required: false, hint: "ID включается в Discord: Настройки сервера → Виджет. Если пусто — цифры берутся вручную" }
+          - name: theme
+            label: Цвета сайта
+            widget: object
+            required: false
+            fields:
+              - { name: accent, label: Основной акцент, widget: color, required: false }
+              - { name: accent2, label: Второй акцент, widget: color, required: false }
+              - { name: background, label: Фон, widget: color, required: false }
+          - name: hero
+            label: Первый экран
+            widget: object
+            fields:
+              - { name: eyebrow, label: Надпись сверху, widget: string }
+              - { name: line1, label: Заголовок, строка 1, widget: string }
+              - { name: line2, label: Заголовок, строка 2 (цветная), widget: string }
+              - { name: text, label: Текст под заголовком, widget: text }
+
+  # ----------------------------------------------------------------- команда
+  - name: team
+    label: Команда
+    files:
+      - name: members
+        label: Участники
+        file: src/data/team.json
+        fields:
+          - name: members
+            label: Список команды
+            widget: list
+            summary: "{{fields.name}} — {{fields.role}}"
+            fields:
+              - { name: name, label: Ник, widget: string }
+              - { name: initials, label: Буквы для аватара, widget: string, required: false, hint: "1–2 буквы, например ND. Если пусто — возьмётся из ника" }
+              - { name: role, label: Роль, widget: string }
+              - { name: bio, label: О человеке, widget: text }
+              - { name: avatar, label: Фото, widget: image, required: false, choose_url: true, hint: "Квадратное фото. Если пусто — будет буквенный аватар" }
+              - { name: accent, label: Цвет аватара, widget: select, options: [neon, violet, pink, blue], default: neon }
+              - name: badges
+                label: Плашки (Основатель, Заместитель…)
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: label, label: Текст, widget: string }
+                  - { name: tone, label: Цвет, widget: select, options: [gold, cyan, violet, pink], default: cyan }
+              - name: links
+                label: Ссылки
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { name: label, label: Подпись, widget: string }
+                  - { name: url, label: Адрес, widget: string }
+              - { name: featured, label: Показывать на главной, widget: boolean, default: true }
+
+  # ------------------------------------------------------------------ сервера
+  - name: games
+    label: Игровые сервера
+    files:
+      - name: games
+        label: Игры
+        file: src/data/games.json
+        fields:
+          - name: games
+            label: Список игр
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: slug, label: Код для ссылки, widget: string, hint: "Латиницей, без пробелов. Например valheim" }
+              - { name: title, label: Название игры, widget: string }
+              - { name: tagline, label: Короткая подпись, widget: string }
+              - { name: description, label: Описание, widget: text }
+              - { name: cover, label: Обложка, widget: image, required: false, choose_url: true, hint: "Картинка 16:9. Если пусто — будет градиент с буквами" }
+              - { name: tags, label: Теги (через запятую), widget: string, hint: "Например: Свой сервер, Мод-пак, Кооп" }
+              - { name: status, label: Статус, widget: string, hint: "Например: Собираемся по вечерам" }
+              - { name: discordUrl, label: Ссылка на канал в Discord, widget: string }
+              - { name: featured, label: Показывать на главной, widget: boolean, default: true }
+
+  # ------------------------------------------------------------- стена памяти
+  - name: wall
+    label: Стена памяти
+    files:
+      - name: entries
+        label: Записи
+        file: src/data/wall.json
+        fields:
+          - name: entries
+            label: Список записей
+            widget: list
+            summary: "{{fields.name}} — {{fields.date}}"
+            fields:
+              - { name: name, label: Ник, widget: string }
+              - { name: initials, label: Буквы для аватара, widget: string, hint: "1–2 буквы, например ND" }
+              - { name: date, label: Дата, widget: string, hint: "Например: Январь 2024" }
+              - { name: accent, label: Цвет, widget: select, options: [neon, violet, pink, blue], default: violet }
+              - { name: text, label: Что сделал человек, widget: text }
+
+  # ------------------------------------------------------------------ история
+  - name: history
+    label: История
+    files:
+      - name: events
+        label: События
+        file: src/data/history.json
+        fields:
+          - name: events
+            label: Хронология
+            widget: list
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { name: date, label: Дата, widget: string, hint: "Например: Январь 2024" }
+              - { name: title, label: Заголовок, widget: string }
+              - { name: text, label: Описание, widget: text }

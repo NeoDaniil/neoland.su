@@ -1,0 +1,568 @@
+﻿---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import GameCard from '../components/GameCard.astro';
+import TeamCard from '../components/TeamCard.astro';
+import WallCard from '../components/WallCard.astro';
+import site from '../data/site.json';
+import gamesData from '../data/games.json';
+import teamData from '../data/team.json';
+import wallData from '../data/wall.json';
+
+const games = gamesData.games.filter((game) => game.featured).slice(0, 3);
+const team = teamData.members.filter((member) => member.featured).slice(0, 2);
+const wall = wallData.entries.slice(0, 2);
+
+const features = [
+  {
+    icon: 'gamepad-2',
+    title: 'Играем вместе',
+    text: 'Project Zomboid, Barotrauma, Valheim — свои сервера с мод-паками. Подключение объяснено в Discord, а не в тридцати сообщениях.',
+  },
+  {
+    icon: 'message-circle',
+    title: 'Голосовые по вечерам',
+    text: 'Собираемся поболтать, посмотреть что-то вместе или просто посидеть в тишине. Без обязательного «включи камеру».',
+  },
+  {
+    icon: 'shield-check',
+    title: 'Своя атмосфера',
+    text: 'Правила короткие, модерация без душноты, конфликты решаются за пять минут. Сюда приходят отдыхать, а не выяснять отношения.',
+  },
+];
+---
+
+<Base>
+  <section class="hero">
+    <div class="hero__orb" aria-hidden="true"></div>
+
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <span class="eyebrow hero__eyebrow">{site.hero.eyebrow}</span>
+        <h1 class="h1 hero__title">
+          {site.hero.line1}<br />
+          <span class="grad">{site.hero.line2}</span>
+        </h1>
+        <p class="lead hero__lead">{site.hero.text}</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={site.discordUrl} target="_blank" rel="noopener">
+            <Icon name="discord" size={18} />
+            Вступить в Discord
+          </a>
+          <a class="btn btn--ghost" href="/servers">
+            Наши сервера
+            <Icon name="arrow-right" size={17} />
+          </a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <b data-members>{site.members}</b>
+            <span>участников</span>
+          </div>
+          <div class="hero__stat">
+            <b class="is-online" data-online>{site.online}</b>
+            <span>в сети</span>
+          </div>
+          <div class="hero__stat">
+            <b>{site.foundedYear}</b>
+            <span>год основания</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel" aria-label="Сообщество NeoLand в Discord">
+        <div class="panel__head">
+          <span class="panel__brand">
+            <span class="dot"></span>
+            NeoLand
+          </span>
+          <span class="chip chip--accent">
+            <Icon name="discord" size={13} />
+            Discord
+          </span>
+        </div>
+
+        <div class="panel__counts">
+          <div>
+            <b data-members>{site.members}</b>
+            <span>участников</span>
+          </div>
+          <div>
+            <b class="panel__online" data-online>{site.online}</b>
+            <span>сейчас в сети</span>
+          </div>
+        </div>
+
+        <ul class="panel__list">
+          {games.map((game) => (
+            <li class="panel__row">
+              <span class="panel__row-icon" aria-hidden="true">
+                <Icon name="gamepad-2" size={16} />
+              </span>
+              <span class="panel__row-title">{game.title}</span>
+              <span class="panel__row-tag">сервер</span>
+            </li>
+          ))}
+        </ul>
+
+        <a class="panel__cta" href={site.discordUrl} target="_blank" rel="noopener">
+          Открыть Discord
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+
+        {site.discordWidgetId ? (
+          <p class="panel__hint">Цифры онлайна обновляются автоматически</p>
+        ) : (
+          <p class="panel__hint">Цифры обновляются вручную в админке</p>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Что здесь есть</span>
+          <h2 class="h2" id="about-title">Не очередной «сервер знакомств»</h2>
+          <p>NeoLand вырос из компании друзей, которой стало тесно в одном голосовом канале. С тех пор принцип не изменился: сначала люди, потом всё остальное.</p>
+        </div>
+      </div>
+
+      <div class="features">
+        {features.map((feature) => (
+          <article class="feature card reveal">
+            <span class="feature__icon" aria-hidden="true">
+              <Icon name={feature.icon} size={22} />
+            </span>
+            <h3 class="h3">{feature.title}</h3>
+            <p>{feature.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="games" aria-labelledby="games-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Игровые сервера</span>
+          <h2 class="h2" id="games-title">Сейчас играем</h2>
+          <p>Свои сервера поднимаем под сборы. Расписание и мод-паки — в Discord, в канале каждой игры.</p>
+        </div>
+        <a class="link-arrow" href="/servers">
+          Все сервера
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="grid-3">
+        {games.map((game) => <GameCard game={game} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Команда</span>
+          <h2 class="h2" id="team-title">Кто держит сервер</h2>
+        </div>
+        <a class="link-arrow" href="/team">
+          Вся команда
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="grid-2">
+        {team.map((member) => <TeamCard member={member} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="wall-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Стена памяти</span>
+          <h2 class="h2" id="wall-title">Те, кто сделал NeoLand таким</h2>
+        </div>
+        <a class="link-arrow" href="/wall">
+          Вся стена
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="grid-2">
+        {wall.map((entry) => <WallCard entry={entry} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div class="cta__glow" aria-hidden="true"></div>
+        <div class="cta__text">
+          <span class="eyebrow">Свободные места есть всегда</span>
+          <h2 class="h2" id="cta-title">Заходи. Мы не кусаемся.</h2>
+          <p>Пять минут в голосовом — и станет понятно, твоё это место или нет. Никаких анкет и собеседований.</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href={site.discordUrl} target="_blank" rel="noopener">
+            <Icon name="discord" size={18} />
+            Вступить в Discord
+          </a>
+          <a class="btn btn--ghost" href="/wall">
+            История сообщества
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: calc(var(--nav-h) + clamp(40px, 7vw, 84px)) 0 clamp(48px, 7vw, 88px);
+  }
+
+  .hero__orb {
+    position: absolute;
+    top: 4%;
+    right: -14%;
+    width: min(620px, 70vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 200deg,
+      rgba(34, 224, 255, 0.45),
+      rgba(139, 92, 246, 0.3),
+      rgba(34, 224, 255, 0.12),
+      rgba(34, 224, 255, 0.45)
+    );
+    filter: blur(90px);
+    opacity: 0.32;
+    pointer-events: none;
+    animation: orb 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes orb {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-40px, 30px, 0) scale(1.08); }
+  }
+
+  .hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 6vw, 72px);
+    align-items: center;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 20px;
+  }
+
+  .hero__title {
+    letter-spacing: -0.045em;
+  }
+
+  .hero__lead {
+    margin-top: 22px;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(22px, 4vw, 44px);
+    margin-top: 40px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero__stat b {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .hero__stat span {
+    font-size: 0.78rem;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .hero__stat .is-online {
+    color: var(--green);
+    text-shadow: 0 0 24px rgba(46, 230, 168, 0.5);
+  }
+
+  /* ---------- Панель Discord ---------- */
+
+  .panel {
+    position: relative;
+    justify-self: end;
+    width: min(100%, 430px);
+    padding: 22px;
+    border-radius: 26px;
+    border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(139, 92, 246, 0.16), transparent 60%),
+      linear-gradient(180deg, rgba(18, 26, 44, 0.96), rgba(8, 12, 22, 0.98));
+    box-shadow: 0 50px 120px -60px rgba(34, 224, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+
+  .panel::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgba(34, 224, 255, 0.5), transparent 40%, rgba(139, 92, 246, 0.45));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .panel__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .panel__counts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 20px 0;
+  }
+
+  .panel__counts div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .panel__counts b {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .panel__counts span {
+    font-size: 0.75rem;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .panel__online {
+    color: var(--green);
+  }
+
+  .panel__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .panel__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 4px;
+    font-size: 0.88rem;
+  }
+
+  .panel__row-icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    color: var(--cyan);
+    background: rgba(34, 224, 255, 0.1);
+    border: 1px solid rgba(34, 224, 255, 0.18);
+    flex: none;
+  }
+
+  .panel__row-title {
+    font-weight: 600;
+  }
+
+  .panel__row-tag {
+    margin-left: auto;
+    font-size: 0.7rem;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .panel__cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 13px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #04060c;
+    background: linear-gradient(100deg, var(--cyan), var(--violet));
+  }
+
+  .panel__hint {
+    margin-top: 12px;
+    font-size: 0.72rem;
+    color: var(--dim);
+    text-align: center;
+  }
+
+  /* ---------- Общие сетки ---------- */
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .feature {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(22px, 3vw, 30px);
+  }
+
+  .feature__icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    color: var(--cyan);
+    background: rgba(34, 224, 255, 0.08);
+    border: 1px solid rgba(34, 224, 255, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .feature p {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 20px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  /* ---------- CTA ---------- */
+
+  .cta {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(24px, 5vw, 56px);
+    flex-wrap: wrap;
+    padding: clamp(32px, 5vw, 56px);
+    border-radius: 28px;
+    border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(80% 140% at 0% 0%, rgba(34, 224, 255, 0.14), transparent 55%),
+      radial-gradient(80% 140% at 100% 100%, rgba(139, 92, 246, 0.18), transparent 55%),
+      linear-gradient(180deg, rgba(16, 23, 40, 0.95), rgba(8, 12, 21, 0.97));
+  }
+
+  .cta__glow {
+    position: absolute;
+    inset: auto -10% -60% 40%;
+    height: 280px;
+    background: radial-gradient(closest-side, rgba(34, 224, 255, 0.28), transparent);
+    filter: blur(50px);
+    pointer-events: none;
+  }
+
+  .cta__text {
+    position: relative;
+    max-width: 560px;
+  }
+
+  .cta__text p {
+    margin-top: 14px;
+    color: var(--muted);
+  }
+
+  .cta__actions {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 1000px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .panel {
+      justify-self: start;
+      width: 100%;
+      max-width: 480px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero__actions .btn {
+      width: 100%;
+    }
+  }
+</style>

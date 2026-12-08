@@ -1,0 +1,86 @@
+---
+interface Entry {
+  name: string;
+  initials: string;
+  date: string;
+  accent: string;
+  text: string;
+}
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+---
+
+<article class="wall card reveal">
+  <div class:list={['wall__avatar', `accent-${entry.accent}`]} aria-hidden="true">
+    {entry.initials}
+  </div>
+
+  <div class="wall__body">
+    <div class="wall__head">
+      <h3 class="wall__name">{entry.name}</h3>
+      {entry.date && <span class="wall__date">{entry.date}</span>}
+    </div>
+    <p class="wall__text">{entry.text}</p>
+  </div>
+</article>
+
+<style>
+  .wall {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    padding: clamp(20px, 3vw, 26px);
+    align-items: start;
+  }
+
+  .wall__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    color: #05070d;
+    flex: none;
+  }
+
+  .wall__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .wall__name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .wall__date {
+    color: var(--cyan);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .wall__text {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  @media (max-width: 480px) {
+    .wall {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

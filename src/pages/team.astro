@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TeamCard from '../components/TeamCard.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import teamData from '../data/team.json';
+
+const members = teamData.members;
+---
+
+<Base title="Команда" description="Люди, которые держат NeoLand на плаву: основатель, заместитель и те, кто помогает сообществу.">
+  <PageHero
+    eyebrow="Команда"
+    title="Не «админы», а люди"
+    text="Здесь нет недоступных модераторов с короной. Это те же участники, которые просто взяли на себя чуть больше ответственности."
+  />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="team-list">
+        {members.map((member) => <TeamCard member={member} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="join reveal">
+        <span class="join__icon" aria-hidden="true"><Icon name="life-buoy" size={24} /></span>
+        <div>
+          <h2 class="h3">Хочешь помогать?</h2>
+          <p>Модерация, ивенты, оформление каналов, мод-паки — работы хватает. Напиши в Discord, расскажи, что умеешь, и мы найдём задачу.</p>
+        </div>
+        <a class="btn btn--primary" href={site.discordUrl} target="_blank" rel="noopener">
+          <Icon name="discord" size={18} />
+          Написать в Discord
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .team-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 900px;
+  }
+
+  .join {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 3vw, 28px);
+    flex-wrap: wrap;
+    padding: clamp(24px, 4vw, 36px);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(20, 28, 48, 0.9), rgba(9, 13, 24, 0.94));
+  }
+
+  .join > div {
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .join p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .join__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    color: var(--cyan);
+    background: rgba(34, 224, 255, 0.08);
+    border: 1px solid rgba(34, 224, 255, 0.2);
+    flex: none;
+  }
+</style>

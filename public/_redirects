@@ -1,0 +1,6 @@
+# Старые адреса → новые (чтобы не бились ссылки из Discord и закладок)
+
+/index.html        /          301
+/team.html         /team      301
+/wall.html         /wall      301
+/servers.html      /servers   301

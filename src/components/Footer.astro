@@ -1,0 +1,201 @@
+﻿---
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+
+const year = new Date().getFullYear();
+const socials = [
+  { href: site.discordUrl, label: 'Discord', icon: 'discord' },
+  { href: site.telegramUrl, label: 'Telegram', icon: 'telegram' },
+  { href: site.youtubeUrl, label: 'YouTube', icon: 'youtube' },
+].filter((item) => Boolean(item.href));
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="footer__logo" href="/">
+          <span class="footer__mark" aria-hidden="true"><Icon name="zap" size={16} strokeWidth={2.2} /></span>
+          NEO<span>LAND</span>
+        </a>
+        <p class="footer__tagline">{site.tagline}</p>
+        <div class="footer__socials">
+          {socials.map((social) => (
+            <a
+              class="footer__social"
+              href={social.href}
+              target="_blank"
+              rel="noopener"
+              aria-label={social.label}
+            >
+              <Icon name={social.icon} size={18} />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-label="Разделы сайта">
+        <h2 class="footer__title">Разделы</h2>
+        <a href="/">Главная</a>
+        <a href="/servers">Сервера</a>
+        <a href="/team">Команда</a>
+        <a href="/wall">Стена памяти</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Сообщество">
+        <h2 class="footer__title">Сообщество</h2>
+        <a href={site.discordUrl} target="_blank" rel="noopener">Discord-сервер</a>
+        {site.telegramUrl && <a href={site.telegramUrl} target="_blank" rel="noopener">Telegram</a>}
+        {site.youtubeUrl && <a href={site.youtubeUrl} target="_blank" rel="noopener">YouTube</a>}
+        <a href="https://neodan.ru" target="_blank" rel="noopener">Сайт основателя</a>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__title">Сайт</h2>
+        <a href="/admin/" rel="nofollow">Админка</a>
+        <a href="/sitemap.xml">Карта сайта</a>
+        <span class="footer__note">Обновляется через админку — без кода</span>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {site.foundedYear}–{year} {site.name} Community</p>
+      <p class="footer__made">Сделано с <span aria-hidden="true">⚡</span> для своих</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: clamp(40px, 6vw, 80px);
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(8, 11, 20, 0), rgba(8, 11, 20, 0.85));
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding: clamp(40px, 6vw, 64px) 0 40px;
+  }
+
+  .footer__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-size: 0.98rem;
+  }
+
+  .footer__logo span {
+    color: var(--cyan);
+  }
+
+  .footer__mark {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    color: #04060c;
+    background: linear-gradient(140deg, var(--cyan), var(--violet));
+  }
+
+  .footer__tagline {
+    margin-top: 14px;
+    max-width: 34ch;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .footer__socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .footer__social {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .footer__social:hover {
+    color: var(--cyan);
+    border-color: rgba(34, 224, 255, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.92rem;
+  }
+
+  .footer__col a {
+    color: var(--muted);
+    width: fit-content;
+    transition: color 0.2s ease;
+  }
+
+  .footer__col a:hover {
+    color: var(--cyan);
+  }
+
+  .footer__title {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 4px;
+  }
+
+  .footer__note {
+    color: var(--dim);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 22px 0 28px;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 0.82rem;
+  }
+
+  .footer__made span {
+    color: var(--cyan);
+  }
+
+  @media (max-width: 860px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 24px;
+    }
+
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
